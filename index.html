@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#4CAF50">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="家庭收纳">
+  <title>家庭收纳</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <h1 id="page-title">📦 我的物品</h1>
+    <div class="header-actions"></div>
+  </div>
+
+  <!-- Page: Items -->
+  <div class="page active" id="page-items">
+    <div class="search-bar">
+      <input type="search" id="search-input" placeholder="搜索物品名称、位置...">
+    </div>
+    <div class="chips" id="space-chips"></div>
+    <div class="chips" id="category-chips"></div>
+    <div class="item-list" id="item-list"></div>
+  </div>
+
+  <!-- Page: Spaces -->
+  <div class="page" id="page-spaces">
+    <div class="space-grid" id="space-grid"></div>
+  </div>
+
+  <!-- Page: Reminders -->
+  <div class="page" id="page-reminders">
+    <div id="reminder-list"></div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="items">
+      <span class="icon">📦</span>
+      <span>物品</span>
+    </button>
+    <button class="nav-item" data-page="spaces">
+      <span class="icon">🏠</span>
+      <span>空间</span>
+    </button>
+    <button class="nav-item" data-page="reminders">
+      <span class="icon">⏰</span>
+      <span>提醒 <span id="reminder-badge" style="display:none;background:#f44336;color:white;border-radius:10px;padding:0 5px;font-size:10px;"></span></span>
+    </button>
+  </nav>
+
+  <!-- FAB -->
+  <button class="fab" id="fab">＋</button>
+
+  <!-- Add/Edit Item Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title" id="modal-title">添加物品</span>
+        <button class="modal-close" onclick="document.getElementById('modal-overlay').classList.remove('open')">✕</button>
+      </div>
+      <div id="item-form"></div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detail-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">物品详情</span>
+        <button class="modal-close" onclick="document.getElementById('detail-overlay').classList.remove('open')">✕</button>
+      </div>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Add Space Modal -->
+  <div class="modal-overlay" id="space-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">添加空间</span>
+        <button class="modal-close" onclick="document.getElementById('space-overlay').classList.remove('open')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">空间名称 *</label>
+        <input class="form-input" id="s-name" placeholder="例：阳台">
+      </div>
+      <div class="form-group">
+        <label class="form-label">图标（emoji）</label>
+        <input class="form-input" id="s-icon" placeholder="例：🌿">
+      </div>
+      <button class="btn btn-primary" id="save-space-btn">添加空间</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="src/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
