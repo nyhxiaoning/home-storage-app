@@ -264,7 +264,7 @@ function openItemModal(itemId) {
       <label class="form-label">照片</label>
       <div class="photo-picker" id="photo-picker">
         ${pendingPhoto ? `<img src="${pendingPhoto}" id="photo-preview">` : '<span style="font-size:28px">📷</span><span>点击添加照片</span>'}
-        <input type="file" id="photo-input" accept="image/*" capture="environment">
+        <input type="file" id="photo-input" accept="image/*">
       </div>
     </div>
     <div class="form-group">
@@ -305,14 +305,31 @@ function openItemModal(itemId) {
   // Photo picker
   const picker = document.getElementById('photo-picker');
   const photoInput = document.getElementById('photo-input');
-  picker.addEventListener('click', () => photoInput.click());
+
+  picker.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    photoInput.click();
+  });
+
   photoInput.addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => {
       pendingPhoto = ev.target.result;
-      picker.innerHTML = `<img src="${pendingPhoto}" id="photo-preview"><input type="file" id="photo-input" accept="image/*" capture="environment">`;
+      // 更新预览但保留 input，不替换整个 picker
+      picker.style.padding = '0';
+      picker.style.border = 'none';
+      let preview = picker.querySelector('img#photo-preview');
+      if (!preview) {
+        preview = document.createElement('img');
+        preview.id = 'photo-preview';
+        picker.innerHTML = '';
+        picker.appendChild(preview);
+        picker.appendChild(photoInput);
+      }
+      preview.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   });
